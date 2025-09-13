@@ -13,7 +13,7 @@ export default function RealtimePage(){
 
   function load(){
     setLoading(true); setError('');
-    fetchTransactions({ limit: 200 })
+    fetchTransactions({"limit":-1})
       .then(res => {
         const list = res.data.transactions || res.results || [];
         setData(list);
@@ -64,13 +64,22 @@ export default function RealtimePage(){
         <div className="card p-4 space-y-4">
           <h3 className="text-sm font-semibold">Status Distribution</h3>
           {chartData.length ? (
-            <div className="flex items-end gap-3 h-48">
+            <div className="space-y-3">
               {chartData.map(d => (
-                <div key={d.key} className="flex-1 flex flex-col items-center gap-2">
-                  <div style={{ height: `${d.pct*100}%` }} className="w-full bg-indigo-500/70 dark:bg-indigo-400/70 rounded relative">
-                    <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-[10px] font-medium">{d.value}</span>
+                <div key={d.key} className="space-y-1">
+                  <div className="flex justify-between items-center text-xs">
+                    <span className="capitalize font-medium text-gray-700 dark:text-gray-300">{d.key}</span>
+                    <span className="font-semibold text-gray-900 dark:text-gray-100">{d.value}</span>
                   </div>
-                  <span className="text-[10px] uppercase text-gray-600 dark:text-gray-300">{d.key}</span>
+                  <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3 overflow-hidden">
+                    <div 
+                      className="h-full bg-gradient-to-r from-indigo-500 to-purple-600 dark:from-indigo-400 dark:to-purple-500 rounded-full transition-all duration-500 ease-out"
+                      style={{ width: `${d.pct * 100}%` }}
+                    ></div>
+                  </div>
+                  <div className="text-right text-[10px] text-gray-500 dark:text-gray-400">
+                    {((d.value / chartData.reduce((sum, item) => sum + item.value, 0)) * 100).toFixed(1)}%
+                  </div>
                 </div>
               ))}
             </div>

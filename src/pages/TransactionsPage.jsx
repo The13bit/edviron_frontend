@@ -117,14 +117,14 @@ export default function TransactionsPage(){
                 <tr><td colSpan={columns.length} className="text-center py-10 text-sm text-gray-500">No transactions found</td></tr>
               )}
               {!loading && filtered.map(row => (
-                <tr key={row.collect_id || row.custom_order_id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50">
-                  <td className="font-mono text-xs">{row.collect_id}</td>
-                  <td className="font-mono text-xs">{row.school_id}</td>
-                  <td className="text-xs">{row.gateway}</td>
-                  <td className="text-xs">{row.amount || row.order_amount}</td>
-                  <td className="text-xs">{row.transaction_amount || '-'}</td>
-                  <td><StatusBadge status={row.status} /></td>
-                  <td className="font-mono text-xs">{row.custom_order_id }</td>
+               <tr key={row.collect_id || row.custom_order_id} className="hover:bg-gray-50 hover:shadow-xl hover:shadow-gray-200/50 dark:hover:shadow-gray-900/50 duration-500 transition-all dark:hover:bg-gray-800/50 group transform hover:scale-[1.02] hover:z-10 relative">
+                  <td className="font-mono text-xs group-hover:rounded-l-lg transition-all duration-300">{row.collect_id}</td>
+                  <td className="font-mono text-xs group-hover:transition-all group-hover:duration-300">{row.school_id}</td>
+                  <td className="text-xs group-hover:transition-all group-hover:duration-300">{row.gateway}</td>
+                  <td className="text-xs group-hover:transition-all group-hover:duration-300">{row.amount || row.order_amount}</td>
+                  <td className="text-xs group-hover:transition-all group-hover:duration-300">{row.transaction_amount || '-'}</td>
+                  <td className="group-hover:transition-all group-hover:duration-300"><StatusBadge status={row.status} /></td>
+                  <td className="font-mono text-xs group-hover:rounded-r-lg transition-all duration-300">{row.custom_order_id }</td>
                 </tr>
               ))}
             </tbody>

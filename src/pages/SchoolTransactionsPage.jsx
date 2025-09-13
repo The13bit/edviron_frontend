@@ -58,7 +58,7 @@ export default function SchoolTransactionsPage(){
       </div>
 
       <div className="card overflow-hidden">
-        <div className="overflow-x-auto">
+        <div className="">
           <table className="table-base">
             <thead>
               <tr>
@@ -70,12 +70,12 @@ export default function SchoolTransactionsPage(){
                 <th>custom_order_id</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className=''>
               {!schoolId && <tr><td colSpan={6} className="text-center py-10 text-sm text-gray-500">Select a school to view transactions</td></tr>}
               {loading && <tr><td colSpan={6} className="text-center py-10">Loading...</td></tr>}
               {!loading && schoolId && !data.length && <tr><td colSpan={6} className="text-center py-10 text-sm text-gray-500">No transactions found</td></tr>}
               {data.map(row => (
-                <tr key={row.collect_request_id || row.order_id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50">
+                <tr key={row.collect_request_id || row.order_id} className="overflow-x-hidden hover:bg-gray-50 hover:shadow-xl hover:shadow-gray-200/50 dark:hover:shadow-gray-900/50 duration-500 transition-all dark:hover:bg-gray-800/50 group transform hover:scale-[1.02] hover:z-10 relative">
                   <td className="font-mono text-xs">{row.collect_request_id}</td>
                   <td className="text-xs">{row.gateway_name}</td>
                   <td className="text-xs">{row.amount || row.order_amount}</td>
